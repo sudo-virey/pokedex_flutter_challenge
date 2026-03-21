@@ -3,6 +3,7 @@ import 'package:pokedex_flutter_challenge/domain/entities/pokemon_entity.dart';
 import 'pokemon_event.dart';
 import 'pokemon_state.dart';
 import '../../../domain/repositories/pokemon_repository.dart';
+
 class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
   final PokemonRepository repository;
 
@@ -34,6 +35,9 @@ class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
           return pokemon.name.toLowerCase().contains(query);
         }).toList();
 
+        // SEMANTIENE EL ORDEN: Si ya estaba ordenado por nombre, se aplica a la búsqueda
+        _applySort(filteredList, currentState.sortBy);
+
         emit(PokemonLoaded(
           allPokemon: currentState.allPokemon,
           pokemonList: filteredList,
@@ -50,11 +54,7 @@ class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
         //se copia la lista que se está viendo actualmente (ya sea filtrada o no)
         final listToSort = List<PokemonEntity>.from(currentState.pokemonList);
 
-        if (event.sortBy == 'id') {
-          listToSort.sort((a, b) => a.id.compareTo(b.id));
-        } else {
-          listToSort.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-        }
+        _applySort(listToSort, event.sortBy);
 
         emit(PokemonLoaded(
           allPokemon: currentState.allPokemon, // Mantenemos la original intacta
@@ -63,5 +63,14 @@ class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
         ));
       }
     });
+  }
+
+  // Método auxiliar para evitar repetir la lógica de ordenación (DRY)
+  void _applySort(List<PokemonEntity> list, String sortBy) {
+    if (sortBy == 'id') {
+      list.sort((a, b) => a.id.compareTo(b.id));
+    } else {
+      list.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+    }
   }
 }

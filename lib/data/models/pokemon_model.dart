@@ -9,23 +9,14 @@ class PokemonModel extends PokemonEntity {
 
   factory PokemonModel.fromJson(Map<String, dynamic> json) {
     final String url = json['url'];
-    
-    // Extraer el ID del Pokémon de la URL
-    final String idStr = url.split('/').where((e) => e.isNotEmpty).last;
-    final int id = int.parse(idStr);
+    // se extrae el ID de la URL: https://pokeapi.co/api/v2/pokemon/1/
+    final parts = url.split('/').where((e) => e.isNotEmpty).toList();
+    final int id = int.parse(parts.last);
 
     return PokemonModel(
       id: id,
       name: json['name'],
-      // Construir la URL de la imagen utilizando el ID del Pokémon
       imageUrl: 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/$id.png',
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'name': name,
-      'url': 'https://pokeapi.co/api/v2/pokemon/$id/',
-    };
   }
 }
