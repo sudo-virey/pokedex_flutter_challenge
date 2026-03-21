@@ -14,3 +14,8 @@ class FetchPokemonList extends PokemonEvent {
   @override
   List<Object> get props => [offset, limit];
 }
+
+class SortPokemonEvent extends PokemonEvent {
+  final String sortBy; // 'id' o 'name' 
+  const SortPokemonEvent(this.sortBy);
+}

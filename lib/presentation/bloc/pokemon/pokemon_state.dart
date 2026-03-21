@@ -11,8 +11,10 @@ class PokemonInitial extends PokemonState {}
 class PokemonLoading extends PokemonState {}
 
 class PokemonLoaded extends PokemonState {
-  final List<PokemonEntity> pokemonList;
-  const PokemonLoaded({required this.pokemonList});
+  final List<PokemonEntity> pokemonList;  
+  final String sortBy;
+  
+  const PokemonLoaded({required this.pokemonList, this.sortBy = 'id',});
 
   @override
   List<Object> get props => [pokemonList];
