@@ -18,7 +18,7 @@ class PokedexErrorView extends StatelessWidget {
           Image.asset('assets/images/confused_psyduck.png', height: 250),
           const SizedBox(height: 20),
           const Text(
-            '¡Oops!',
+            'Oops!',
             style: TextStyle(
               fontSize: 28,
               fontWeight: FontWeight.bold,
@@ -26,7 +26,7 @@ class PokedexErrorView extends StatelessWidget {
             ),
           ),
           const Text(
-            'Vuelve a lanzar la Pokébola',
+            'Throw the Pokéball again',
             style: TextStyle(fontSize: 18, color: Colors.grey),
           ),
 
