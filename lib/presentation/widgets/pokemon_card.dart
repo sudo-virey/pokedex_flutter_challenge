@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pokedex_flutter_challenge/domain/entities/pokemon_entity.dart';
+import 'package:pokedex_flutter_challenge/presentation/screens/pokemon_detail_screen.dart';
 
 class PokemonCard extends StatelessWidget {
   final PokemonEntity pokemonEntity;
@@ -7,7 +8,16 @@ class PokemonCard extends StatelessWidget {
   const PokemonCard({super.key, required this.pokemonEntity});
   @override
   Widget build(BuildContext context) {
-    return Card(
+    return GestureDetector(
+      onTap: () {
+        Navigator.push(
+          context,
+          MaterialPageRoute(
+            builder: (context) => PokemonDetailScreen(pokemon: pokemonEntity),
+          ),
+        );
+      },
+      child:Card(
       elevation: 2,
       color: Colors.white,
       clipBehavior: Clip.antiAlias,
@@ -71,6 +81,6 @@ class PokemonCard extends StatelessWidget {
           ),
         ],
       ),
-    );
+    ));
   }
 }

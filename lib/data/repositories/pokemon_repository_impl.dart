@@ -11,4 +11,11 @@ class PokemonRepositoryImpl implements PokemonRepository {
   Future<List<PokemonEntity>> getPokemonList({required int offset, required int limit}) async {
     return remoteDataSource.getPokemonList(offset, limit);
   }
+
+  @override
+  Future<PokemonEntity> getPokemonDetail({required int id}) async {
+    return remoteDataSource.getPokemonDetail(id);
+  }
+
+  
 }
