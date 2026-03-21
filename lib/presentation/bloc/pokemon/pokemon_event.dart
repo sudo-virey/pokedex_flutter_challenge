@@ -1,0 +1,16 @@
+import 'package:equatable/equatable.dart';
+
+abstract class PokemonEvent extends Equatable {
+  const PokemonEvent();
+  @override
+  List<Object> get props => [];
+}
+
+class FetchPokemonList extends PokemonEvent {
+  final int offset;
+  final int limit;
+  const FetchPokemonList({this.offset = 0, this.limit = 20});
+  
+  @override
+  List<Object> get props => [offset, limit];
+}
