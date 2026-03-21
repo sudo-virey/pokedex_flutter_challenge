@@ -1,3 +1,4 @@
+import 'dart:async'; // Necesario para el Timer
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pokedex_flutter_challenge/presentation/bloc/pokemon/pokemon_bloc.dart';
@@ -6,8 +7,28 @@ import 'package:pokedex_flutter_challenge/presentation/bloc/pokemon/pokemon_stat
 import 'package:pokedex_flutter_challenge/presentation/screens/home_screen.dart';
 import 'package:pokedex_flutter_challenge/presentation/widgets/sort_option.dart';
 
-class SearchArea extends StatelessWidget {
+class SearchArea extends StatefulWidget {
   const SearchArea({super.key});
+
+  @override
+  State<SearchArea> createState() => _SearchAreaState();
+}
+
+class _SearchAreaState extends State<SearchArea> {
+  Timer? _debounce;
+
+  @override
+  void dispose() {
+    _debounce?.cancel(); // se limpia el timer al destruir el widget
+    super.dispose();
+  }
+
+  void _onSearchChanged(String query) {
+    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    _debounce = Timer(const Duration(milliseconds: 300), () {
+      context.read<PokemonBloc>().add(SearchPokemonEvent(query));
+    });
+  }
 
   void _showSortDialog(BuildContext context, String currentSort) {
     final pokemonBloc = context.read<PokemonBloc>();
@@ -35,7 +56,6 @@ class SearchArea extends StatelessWidget {
                   ),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       const Padding(
                         padding: EdgeInsets.all(16.0),
@@ -93,8 +113,9 @@ class SearchArea extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(20),
             ),
-            child: const TextField(
-              decoration: InputDecoration(
+            child: TextField(
+              onChanged: _onSearchChanged,
+              decoration: const InputDecoration(
                 hintText: 'Search',
                 prefixIcon: Icon(Icons.search, color: HomeScreen.pokedexRed, size: 20),
                 border: InputBorder.none,
@@ -104,11 +125,8 @@ class SearchArea extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 12),
-        // BlocBuilder para cambiar el icono del botón dinámicamente
         BlocBuilder<PokemonBloc, PokemonState>(
-          buildWhen: (previous, current) => current is PokemonLoaded,
           builder: (context, state) {
-            // Valor por defecto
             String currentSort = 'id';
             if (state is PokemonLoaded) {
               currentSort = state.sortBy;
@@ -125,7 +143,7 @@ class SearchArea extends StatelessWidget {
                 ),
                 child: Center(
                   child: Text(
-                    currentSort == 'id' ? '#' : 'A',
+                    currentSort == 'id' ? '#' : 'Aᶻ', // se usa un caracter especial para asemejar el diseño
                     style: const TextStyle(
                       color: HomeScreen.pokedexRed,
                       fontWeight: FontWeight.bold,
