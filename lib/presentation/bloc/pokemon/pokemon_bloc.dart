@@ -20,7 +20,7 @@ class PokemonBloc extends Bloc<PokemonEvent, PokemonState> {
         // Se asigna la misma lista en ambas variables al inicio
         emit(PokemonLoaded(allPokemon: list, pokemonList: list, sortBy: 'id'));
       } catch (e) {
-        emit(const PokemonError(message: "No se logró cargar la información"));
+        emit(const PokemonError(message: "Failed to load data"));
       }
     });
 
