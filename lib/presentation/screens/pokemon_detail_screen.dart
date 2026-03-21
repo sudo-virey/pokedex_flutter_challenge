@@ -6,6 +6,7 @@ import '../bloc/pokemon_detail/pokemon_detail_bloc.dart';
 import '../bloc/pokemon_detail/pokemon_detail_event.dart';
 import '../bloc/pokemon_detail/pokemon_detail_state.dart';
 import '../../../injection_container.dart';
+import '../widgets/pokedex_error_view.dart';
 import '../widgets/pokemon_image_carousel.dart';
 import '../widgets/pokemon_stat_row.dart';
 
@@ -52,7 +53,7 @@ class PokemonDetailScreen extends StatelessWidget {
                     ),
                     child: Padding(
                       padding: const EdgeInsets.only(top: 60),
-                      child: _buildStateContent(state, primaryColor), 
+                      child: _buildStateContent(context, state, primaryColor), 
                     ),
                   ),
                 ),
@@ -111,13 +112,17 @@ class PokemonDetailScreen extends StatelessWidget {
 
   // --- MÉTODOS AUXILIARES DE LA UI ---
 
-  Widget _buildStateContent(PokemonDetailState state, Color primaryColor) {
+  Widget _buildStateContent(BuildContext context, PokemonDetailState state, Color primaryColor) {
     if (state is PokemonDetailLoading || state is PokemonDetailInitial) {
       return Center(child: CircularProgressIndicator(color: primaryColor));
     } else if (state is PokemonDetailLoaded) {
       return _buildDetailContent(state.pokemon, primaryColor);
     } else if (state is PokemonDetailError) {
-      return Center(child: Text(state.message));
+      return PokedexErrorView(
+        message: state.message,
+        showImage: false,
+        onRetry: () => context.read<PokemonDetailBloc>().add(GetPokemonDetailEvent(pokemon.id)),
+      );
     }
     return const SizedBox.shrink();
   }

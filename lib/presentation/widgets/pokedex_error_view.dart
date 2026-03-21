@@ -5,8 +5,15 @@ import 'package:pokedex_flutter_challenge/presentation/bloc/pokemon/pokemon_even
 
 class PokedexErrorView extends StatelessWidget {
   final String message;
+  final VoidCallback? onRetry;
+  final bool showImage;
 
-  const PokedexErrorView({super.key, required this.message});
+  const PokedexErrorView({
+    super.key,
+    required this.message,
+    this.onRetry,
+    this.showImage = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -14,9 +21,11 @@ class PokedexErrorView extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          // La imagen del Pokémon confundido
-          Image.asset('assets/images/confused_psyduck.png', height: 250),
-          const SizedBox(height: 20),
+          if (showImage) ...[
+            // La imagen del Pokémon confundido
+            Image.asset('assets/images/confused_psyduck.png', height: 250),
+            const SizedBox(height: 20),
+          ],
           const Text(
             'Oops!',
             style: TextStyle(
@@ -34,8 +43,9 @@ class PokedexErrorView extends StatelessWidget {
 
           // BOTÓN POKÉBOLA
           GestureDetector(
-            onTap: () =>
-                context.read<PokemonBloc>().add(const FetchPokemonList()),
+            onTap:
+                onRetry ??
+                () => context.read<PokemonBloc>().add(const FetchPokemonList()),
             child: Stack(
               alignment: Alignment.center,
               children: [
