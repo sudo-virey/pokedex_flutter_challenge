@@ -29,13 +29,13 @@ class PokemonModel extends PokemonEntity {
 
     // Mapeo seguro de Tipos
     List<String>? parsedTypes;
-    if (json.containsKey('types')) {
+    if (json['types'] != null) {
       parsedTypes = (json['types'] as List).map((t) => t['type']['name'] as String).toList();
     }
 
     // Mapeo seguro de Stats
     Map<String, int>? parsedStats;
-    if (json.containsKey('stats')) {
+    if (json['stats'] != null) {
       parsedStats = {};
       for (var stat in json['stats']) {
         parsedStats[stat['stat']['name']] = stat['base_stat'];
@@ -44,7 +44,7 @@ class PokemonModel extends PokemonEntity {
 
     // Mapeo de Movimientos (Tomamos solo los primeros 2 para el UI)
     List<String>? parsedMoves;
-    if (json.containsKey('moves')) {
+    if (json['moves'] != null) {
       parsedMoves = (json['moves'] as List).take(2).map((m) => m['move']['name'] as String).toList();
     }
 
@@ -70,6 +70,15 @@ class PokemonModel extends PokemonEntity {
       }
     }
 
+    // Limpiar descripción de saltos de línea
+    String? cleanedDescription;
+    if (json['description'] != null) {
+      cleanedDescription = (json['description'] as String)
+          .replaceAll(RegExp(r'[\n\r\f]+'), ' ')
+          .replaceAll(RegExp(r' +'), ' ')
+          .trim();
+    }
+
     return PokemonModel(
       id: id,
       name: json['name'],
@@ -80,7 +89,7 @@ class PokemonModel extends PokemonEntity {
       stats: parsedStats,
       moves: parsedMoves,
       spriteUrls: parsedSpriteUrls,
-      description: json['description'],
+      description: cleanedDescription,
     );
   }
 }
